@@ -1,5 +1,10 @@
 CHANGELOG
 
+Unreleased:
+
+- **Fixed:** `markdown()`, `rest()` and `wikitable()` wrote ANSI escape codes for a column with a
+  `colstyle` or `headstyle`.
+
 1.2.0:
 
 - Added `ANSITable.export(format, file=None, **kwargs)`, a single entry point to the text,

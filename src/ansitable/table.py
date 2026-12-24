@@ -451,6 +451,7 @@ class Column:
         if plain:
             fgcolor = None
             bgcolor = None
+            style = None
 
         # normalise text to string
         if text is None:
