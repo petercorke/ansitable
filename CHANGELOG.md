@@ -1,6 +1,6 @@
 CHANGELOG
 
-Unreleased:
+1.2.1:
 
 - **Fixed:** `markdown()`, `rest()` and `wikitable()` wrote ANSI escape codes for a column with a
   `colstyle` or `headstyle`.
