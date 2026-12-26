@@ -1,5 +1,3 @@
-from __future__ import annotations
-
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
@@ -8,6 +6,8 @@ multiple output formats (Markdown, HTML, LaTeX, CSV, RST, wikitable, Pandas).
 
 Original author: Peter Corke
 """
+from __future__ import annotations
+
 import builtins
 import os
 from pathlib import Path
