@@ -4,6 +4,7 @@ Unreleased:
 
 - **Fixed:** `markdown()`, `rest()` and `wikitable()` wrote ANSI escape codes for a column with a
   `colstyle` or `headstyle`.
+- **Changed:** Python 3.11 or later is required; support for 3.9 and 3.10 is dropped.
 
 1.2.0:
 
