@@ -4,14 +4,12 @@ version = "1.2.0"
 authors = [{ name = "Peter Corke", email = "rvc@petercorke.com" }]
 description = "Quick and easy display of tabular data and matrices with optional ANSI color and borders"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.11"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     # Indicate who your project is intended for
     "Intended Audience :: Developers",
     # Specify the Python versions you support here.
-    "Programming Language :: Python :: 3.9",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",

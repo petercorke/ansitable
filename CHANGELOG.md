@@ -1,5 +1,9 @@
 CHANGELOG
 
+Unreleased:
+
+- **Changed:** Python 3.11 or later is required; support for 3.9 and 3.10 is dropped.
+
 1.2.0:
 
 - Added `ANSITable.export(format, file=None, **kwargs)`, a single entry point to the text,
