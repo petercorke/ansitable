@@ -861,6 +861,30 @@ class TestMarkdownExport(unittest.TestCase):
         self.assertEqual(lines[1], "| :--- | --: | :-: |")
         self.assertEqual(lines[2], "| a    |   1 |   2 |")
 
+    @skip_no_colored
+    def test_plain_exports_have_no_escape_codes(self):
+        """Column styles and colors are not written to the plain text formats"""
+        # colored emits no codes when not attached to a TTY, as under CI
+        old_force_color = os.environ.get("FORCE_COLOR")
+        os.environ["FORCE_COLOR"] = "1"
+        try:
+            options(True, color=True)
+            table = ANSITable(
+                Column("a", colstyle="bold", headstyle="underlined"),
+                Column("b", colcolor="red", headcolor="red"),
+            )
+            table.row(1, 2)
+            self.assertIn("\x1b", str(table))
+            for fmt in ("markdown", "rest", "wikitable"):
+                self.assertNotIn("\x1b", table.export(fmt), fmt)
+        finally:
+            # reset global defaults for any subsequent tests
+            options(True, color=False)
+            if old_force_color is None:
+                os.environ.pop("FORCE_COLOR", None)
+            else:
+                os.environ["FORCE_COLOR"] = old_force_color
+
     def test_markdown_does_not_change_table(self):
         """Exporting markdown leaves colsep and widths as they were"""
         table = ANSITable("a", "b", colsep=2)
